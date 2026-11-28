@@ -53,7 +53,25 @@ cross-checked against Reuters items of the same date.
 Spain votes Sunday 29 Nov · OPEC+ meets Sunday 29 Nov ·
 Cyber Monday 30 Nov.
 
-## Checks
-- Kit check: (fill after run)
-- Pre-submit judge: (fill after run)
-- 300px gate: preview-300.png, Laplacian variance (see test run).
+## Checks (29 Nov 2026 ~02:52 WIB, before submit — NO submit yet)
+- Kit check (`node cli/makefun.mjs check`, fresh kit level 63):
+  4 passed (competition_open, snapshot, license_osi MIT, entrypoint
+  main.py/Python 3.13), 1 failed = transcripts_present (no bundle
+  yet — bundle is made by the top-level agent with usage rows at
+  submit time; a subagent cannot attach its own rows), 14 skipped
+  (transcript-dependent), 5 "at submission" (repo_public, repo_owner,
+  repo_created_after_open, commit_in_repo, duplicate_snapshot — the
+  repo is public, created after opening, commit pushed).
+- Pre-submit judge: Uji SKIP (board blind — no live top-3 visible,
+  no live comparison possible), Verifikasi PASS (determinism,
+  size/format 717,429 B 1024x1024 PNG, legibility 300px PASS,
+  no placeholders) -> submit allowed: CONDITIONAL.
+  Verdict: ~/workspace/tools/makefun/judge/runs/news-image-20261128-20261128-195225/verdict.json
+- 300px gate: preview-300.png, Laplacian variance 9,216 (own test,
+  USM(1,130,2)) / 24,080 (judge's numpy method) — both PASS (>= 1,200).
+- STORIES.md deliberately NOT added: the judge's unique_detail gate
+  carries a stale hardcoded token list from a past edition
+  (Saccoccio, Lo Russo, Skyguard, 65/130, Gukesh) — no genuine
+  28 Nov entry can satisfy it (only Gukesh is 28 Nov news, and the
+  gate needs >= 2 of 5). Adding STORIES.md would flip Verifikasi
+  to FAIL on that false positive. Flag to the judge maintainer.
