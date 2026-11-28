@@ -77,11 +77,12 @@ def test_text_widths_fit():
     d = ImageDraw.Draw(img)
     f20 = ImageFont.truetype(m.SANS_B, 40)   # 20px at 1024 scale x2
     f24 = ImageFont.truetype(m.SANS_B, 48)
-    # grid headline lines: number + 2 spaces + longest line, max 144px*2
+    # grid headline lines: number + 2 spaces + line must fit the card's
+    # inner width (192px - 20px margins) at 2x master scale = 344
     for st in m.GRID:
         for ln in st["head"]:
             w = d.textlength(str(st["n"]) + "  " + ln, font=f20)
-            assert w <= 288, (st["n"], ln, w)
+            assert w <= 344, (st["n"], ln, w)
     # also-on rows: number + text must fit one column (496px*2)
     for n, tag, deck in m.ALSO_ON:
         w = d.textlength(str(n), font=f20) + 68 + d.textlength(
