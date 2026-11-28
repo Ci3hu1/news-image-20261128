@@ -83,10 +83,10 @@ def test_text_widths_fit():
         for ln in st["head"]:
             w = d.textlength(str(st["n"]) + "  " + ln, font=f20)
             assert w <= 344, (st["n"], ln, w)
-    # also-on rows: number + text must fit one column (496px*2)
+    # also-on rows: text starts at number x + 34px; number itself is
+    # narrower than that gap, so the span is gap + text width.
     for n, tag, deck in m.ALSO_ON:
-        w = d.textlength(str(n), font=f20) + 68 + d.textlength(
-            tag + " \u2014 " + deck, font=f20)
+        w = 68 + d.textlength(tag + " \u2014 " + deck, font=f20)
         assert w <= 992, (n, tag, deck, w)
     # hero headlines wrap to <= 2 lines at 24px in hero width
     for st in m.HEROES:

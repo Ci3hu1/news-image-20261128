@@ -68,7 +68,7 @@ ALSO_ON = [
     (16, "GREECE RESCUE", "41 saved, 2 dead"),
     (17, "FALKLANDS COURT", "Bid rejected"),
     (18, "ALBANESE", "Barred in Costa Rica"),
-    (19, "CANADA RULING", "Quebec ban upheld"),
+    (19, "CANADA", "Quebec ban stands"),
     (20, "GUINEA-BISSAU", "Vote delayed to 2028"),
     (21, "JOBURG MAYOR", "Mashaba wins deal"),
     (22, "EGYPT CRASH", "Tanker crash kills 31"),
